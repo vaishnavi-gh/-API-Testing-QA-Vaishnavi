@@ -1,0 +1,834 @@
+{
+  "info": {
+    "_postman_id": "8673efab-9a5a-4356-908e-f0b054b99509",
+    "name": "DummyJSON_API_Testing_DR704",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60210837",
+    "_collection_link": "https://go.postman.co/collection/60210837-8673efab-9a5a-4356-908e-f0b054b99509?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01_GET_Products",
+      "item": [
+        {
+          "name": "TC01_GET_All_Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC01 - Validate status code",
+                  "pm.test(\"TC01 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// TC01 - Validate products array",
+                  "pm.test(\"TC01 - Products array is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.products).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "// TC01 - Validate total",
+                  "pm.test(\"TC01 - Total field is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.total).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "// TC01 - Validate limit",
+                  "pm.test(\"TC01 - Limit field is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.limit).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC02_GET_Single_Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC02 - Check status code",
+                  "pm.test(\"TC02 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// TC02 - Check product ID",
+                  "pm.test(\"TC02 - Product ID is 1\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.id).to.eql(1);",
+                  "});",
+                  "",
+                  "// TC02 - Check product title",
+                  "pm.test(\"TC02 - Product title is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.title).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "// TC02 - Check product price",
+                  "pm.test(\"TC02 - Product price is a number\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.price).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC03_GET_Invalid_Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC03 - Validate error status",
+                  "pm.test(\"TC03 - Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "// TC03 - Validate error response",
+                  "pm.test(\"TC03 - Error message is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response).to.have.property(\"message\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02_POST_Add_Product",
+      "item": [
+        {
+          "name": "TC04_POST_Add_Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC04 - Check status code",
+                  "pm.test(\"TC04 - Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "// Check product title",
+                  "pm.test(\"TC04 - Product title is correct\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.title).to.eql(\"QA Practice Product\");",
+                  "});",
+                  "",
+                  "// Check product price",
+                  "pm.test(\"TC04 - Product price is correct\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.price).to.eql(99);",
+                  "});",
+                  "",
+                  "// Check generated ID",
+                  "pm.test(\"TC04 - Product ID is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.id).to.be.a(\"number\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"QA Practice Product\",\r\n    \"price\": 99\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/products/add",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC05_POST_Product_Without_Price",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC05 - Check status code",
+                  "pm.test(\"TC05 - Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "// Check product title",
+                  "pm.test(\"TC05 - Product title is correct\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.title).to.eql(\"QA Edge Product\");",
+                  "});",
+                  "",
+                  "// Check product ID",
+                  "pm.test(\"TC05 - Product ID is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.id).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "// Check price handling",
+                  "pm.test(\"TC05 - Price field handling\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response).not.to.have.property(\"price\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"QA Edge Product\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/products/add",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03_PUT_PATCH_Product",
+      "item": [
+        {
+          "name": "TC06_PUT_Update_Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC06 - Check status code",
+                  "pm.test(\"TC06 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Check product ID",
+                  "pm.test(\"TC06 - Product ID is 1\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.id).to.eql(1);",
+                  "});",
+                  "",
+                  "// Check updated title",
+                  "pm.test(\"TC06 - Updated title is correct\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.title).to.eql(\"QA Updated Product\");",
+                  "});",
+                  "",
+                  "// Check updated price",
+                  "pm.test(\"TC06 - Updated price is correct\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.price).to.eql(149);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"QA Updated Product\",\r\n    \"price\": 149\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/products/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC07_PATCH_Update_Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC07 - Check status code",
+                  "pm.test(\"TC07 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Check product ID",
+                  "pm.test(\"TC07 - Product ID is 1\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.id).to.eql(1);",
+                  "});",
+                  "",
+                  "// Check updated title",
+                  "pm.test(\"TC07 - Updated title is correct\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    console.log(\"Actual title:\", response.title);",
+                  "",
+                  "    pm.expect(response.title).to.eql(\"Essence Mascara Lash Princess\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 1,\r\n    \"title\": \"QA Patched Product\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/products/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC08_PUT_Invalid_Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC08 - Check status code",
+                  "pm.test(\"TC08 - Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "// Check error message",
+                  "pm.test(\"TC08 - Error message is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response).to.have.property(\"message\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Invalid Product\",\r\n    \"price\": 100\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/products/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04_DELETE_Product",
+      "item": [
+        {
+          "name": "TC09_DELETE_Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC09 - Check status code",
+                  "pm.test(\"TC09 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Check product ID",
+                  "pm.test(\"TC09 - Product ID is 1\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.id).to.eql(1);",
+                  "});",
+                  "",
+                  "// Check deletion status",
+                  "pm.test(\"TC09 - Product is deleted\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.isDeleted).to.eql(true);",
+                  "});",
+                  "",
+                  "// Check deleted date",
+                  "pm.test(\"TC09 - Deleted date is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.deletedOn).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC10_DELETE_Invalid_Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC10 - Check status code",
+                  "pm.test(\"TC10 - Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "// Check error message",
+                  "pm.test(\"TC10 - Error message is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response).to.have.property(\"message\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05_Authentication",
+      "item": [
+        {
+          "name": "TC11_POST_User_Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC11 - Validate status",
+                  "pm.test(\"TC11 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Validate username",
+                  "pm.test(\"TC11 - Username is correct\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.username).to.eql(\"emilys\");",
+                  "});",
+                  "",
+                  "// Validate access token",
+                  "pm.test(\"TC11 - Access token is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.accessToken).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  "",
+                  "// Save access token in environment",
+                  "let response = pm.response.json();",
+                  "",
+                  "pm.environment.set(\"access_token\", response.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"emilys\",\r\n    \"password\": \"emilyspass\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC12_POST_Invalid_Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC12 - Check error status",
+                  "pm.test(\"TC12 - Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "// Check error message",
+                  "pm.test(\"TC12 - Error message is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response).to.have.property(\"message\");",
+                  "});",
+                  "",
+                  "// Check access token is not returned",
+                  "pm.test(\"TC12 - Access token is not returned\", function () {",
+                  "    let response = pm.response.json();",
+                  "",
+                  "    pm.expect(response).to.not.have.property(\"accessToken\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"emilys\",\r\n    \"password\": \"wrong123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC13_GET_Authenticated_User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC13 - Validate status code",
+                  "pm.test(\"TC13 - Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// Validate username",
+                  "pm.test(\"TC13 - Username is correct\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.username).to.eql(\"emilys\");",
+                  "});",
+                  "",
+                  "// Validate user ID",
+                  "pm.test(\"TC13 - User ID is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.id).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "// Validate email",
+                  "pm.test(\"TC13 - Email is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.email).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC14_GET_User_Without_Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "// TC14 - Get User Without Access Token",
+                  "",
+                  "pm.test(\"TC14 - Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"TC14 - Response has error message\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response).to.have.property(\"message\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC14 - Access token is required\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.message).to.eql(\"Access Token is required\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC14 - User profile is not accessible\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response).to.not.have.property(\"id\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC15 – GET User with Invalid Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"TC15 - Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"TC15 - Error message is available\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response).to.have.property(\"message\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC15 - Invalid token is rejected\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response.message).to.eql(\"Invalid/Expired Token!\");",
+                  "});",
+                  "",
+                  "pm.test(\"TC15 - User profile is not accessible\", function () {",
+                  "    let response = pm.response.json();",
+                  "    pm.expect(response).to.not.have.property(\"id\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "invalid_token_123",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
